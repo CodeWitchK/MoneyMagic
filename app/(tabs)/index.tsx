@@ -1,98 +1,155 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Image } from "expo-image";
+import { router } from "expo-router";
+import { useState, useEffect } from "react";
+import { Platform, StyleSheet, View, Text, Pressable } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { FontAwesome } from "@expo/vector-icons";
 
-export default function HomeScreen() {
+import { HelloWave } from "@/components/hello-wave";
+import ParallaxScrollView from "@/components/parallax-scroll-view";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { Link } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Colors } from "@/constants/theme";
+
+const Landing = () => {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
+    <SafeAreaView style={{ flex: 1 }}>
+      <ThemedView style={{ backgroundColor: Colors.light.background, flex: 1 }}>
+        <View style={styles.headerContainer}>
+          <Text style={styles.headerText}>Money Magic</Text>
+        </View>
+        <View
+          style={[
+            styles.introContainer,
+            { backgroundColor: Colors.light.surface },
+          ]}
+        >
+          <Text style={styles.subHeaderText}>
+            Welcome to Money Magic, the app that helps you conjure up your
+            financial future with a sprinkle of magic and a minor buff to
+            executive dysfunction resistance!
+          </Text>
+        </View>
+        <View
+          style={{
+            flexDirection: "column",
+            alignItems: "flex-start",
+            margin: 20,
+            borderWidth: 0.5,
+            borderRadius: 16,
+            backgroundColor: Colors.light.surface,
+            borderColor: Colors.light.border,
+            padding: 8,
+          }}
+        >
+          <View
+            style={{
+              justifyContent: "center",
+              alignItems: "center",
+              marginBottom: 8,
+              marginLeft: 12,
+            }}
+          >
+            <Text style={styles.subHeaderTextBold}>
+              A money mapping app for witches with:
+            </Text>
+          </View>
+          <View
+            style={{
+              margin: 12,
+              justifyContent: "flex-start",
+              alignItems: "flex-start",
+            }}
+          >
+            <Text style={styles.subHeaderText}>
+              - A concoction of income sources
+            </Text>
+            <Text style={styles.subHeaderText}>
+              - Ethereal and erratic expenses
+            </Text>
+            <Text style={styles.subHeaderText}>
+              - The concentration of a goldfish.
+            </Text>
+          </View>
+        </View>
+        <Pressable
+          style={styles.button}
+          onPress={() => router.push("/explore")}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <FontAwesome name="magic" size={24} color="#fff" />
+            <Text style={{ color: "#fff", fontSize: 18, fontWeight: "bold" }}>
+              Explore the Magic
+            </Text>
+          </View>
+        </Pressable>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    </SafeAreaView>
   );
-}
+};
+export default Landing;
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  button: {
+    backgroundColor: Colors.light.primary,
+    padding: 12,
+    borderRadius: 8,
+    alignSelf: "center",
+    marginTop: 20,
   },
-  stepContainer: {
+  headerContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 16,
     gap: 8,
-    marginBottom: 8,
+    marginBottom: 16,
+    borderColor: Colors.light.border,
+    borderBottomWidth: 2,
+  },
+  headerText: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 16,
+    color: Colors.light.text,
+  },
+  subHeaderText: {
+    fontSize: 18,
+    color: Colors.light.text,
+    textAlign: "center",
+  },
+  subHeaderTextBold: {
+    fontSize: 16,
+    color: Colors.light.text,
+    textAlign: "center",
+    fontWeight: "bold",
+  },
+
+  introContainer: {
+    alignContent: "center",
+    justifyContent: "center",
+    margin: 16,
+    padding: 8,
+    gap: 8,
+    borderWidth: 2,
+    borderColor: Colors.light.border,
+    borderRadius: 50,
+    backgroundColor: Colors.light.surface,
   },
   reactLogo: {
     height: 178,
     width: 290,
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
   },
 });
